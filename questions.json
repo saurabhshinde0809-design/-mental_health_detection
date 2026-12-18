@@ -1,0 +1,269 @@
+{
+    "regions": [
+        { "id": "stress", "title": "Stress & Anxiety", "icon": "⚡" },
+        { "id": "mood", "title": "Mood & Emotions", "icon": "❤️" },
+        { "id": "sleep", "title": "Sleep & Energy", "icon": "💤" },
+        { "id": "cognitive", "title": "Focus & Cognition", "icon": "🧠" },
+        { "id": "social", "title": "Social Interaction", "icon": "👥" },
+        { "id": "lifestyle", "title": "Lifestyle & Habits", "icon": "🌱" }
+    ],
+    "questions": {
+        "start": {
+            "id": "start",
+            "text": "Do you often feel anxious or worried?",
+            "type": "statement",
+            "category": "Anxiety",
+            "region": "stress",
+            "tooltip": "Generalized anxiety or constant worry.",
+            "weight": { "Anxiety": 5 },
+            "next_logic": {
+                "yes": "anxiety_duration",
+                "no": "mood_q1",
+                "default": "mood_q1"
+            }
+        },
+        "anxiety_duration": {
+            "id": "anxiety_duration",
+            "text": "How long have you felt this way?",
+            "type": "group_single",
+            "category": "Anxiety",
+            "region": "stress",
+            "options": [
+                { "value": "check_days", "text": "A few days", "weight": { "Anxiety": 2 } },
+                { "value": "check_weeks", "text": "More than 2 weeks", "weight": { "Anxiety": 5 } },
+                { "value": "check_months", "text": "Several months", "weight": { "Anxiety": 10 } }
+            ],
+            "next": "anxiety_triggers"
+        },
+        "anxiety_triggers": {
+            "id": "anxiety_triggers",
+            "text": "Do specific situations trigger panic or intense fear?",
+            "type": "statement",
+            "category": "Panic Disorder",
+            "region": "stress",
+            "tooltip": "e.g., Crowds, enclosed spaces, or social situations.",
+            "weight": { "Panic Disorder": 5 },
+            "next_logic": {
+                "yes": "panic_symptoms",
+                "no": "social_anxiety_q1",
+                "default": "social_anxiety_q1"
+            }
+        },
+        "panic_symptoms": {
+            "id": "panic_symptoms",
+            "text": "When you panic, do you feel physical symptoms like racing heart or chest pain?",
+            "type": "statement",
+            "category": "Panic Disorder",
+            "region": "stress",
+            "weight": { "Panic Disorder": 15 },
+            "next": "social_anxiety_q1"
+        },
+        "social_anxiety_q1": {
+            "id": "social_anxiety_q1",
+            "text": "Do you avoid social situations due to fear of judgment?",
+            "type": "statement",
+            "category": "Social Anxiety",
+            "region": "social",
+            "weight": { "Social Anxiety": 10 },
+            "next_logic": {
+                "yes": "social_situations",
+                "no": "burnout_q1",
+                "default": "burnout_q1"
+            }
+        },
+        "social_situations": {
+            "id": "social_situations",
+            "text": "Which situation is the most difficult for you?",
+            "type": "group_single",
+            "category": "Social Anxiety",
+            "region": "social",
+            "options": [
+                { "value": "public_speaking", "text": "Public speaking", "weight": { "Social Anxiety": 5 } },
+                { "value": "meeting_new", "text": "Meeting new people", "weight": { "Social Anxiety": 5 } },
+                { "value": "eating_public", "text": "Eating in public", "weight": { "Social Anxiety": 3 } },
+                { "value": "parties", "text": "Large gatherings", "weight": { "Social Anxiety": 3 } }
+            ],
+            "next": "social_physical"
+        },
+        "social_physical": {
+            "id": "social_physical",
+            "text": "Do you experience physical symptoms like blushing, sweating, or shaking in these situations?",
+            "type": "statement",
+            "category": "Social Anxiety",
+            "region": "social",
+            "weight": { "Social Anxiety": 5 },
+            "next": "burnout_q1"
+        },
+        "burnout_q1": {
+            "id": "burnout_q1",
+            "text": "Do you feel emotionally exhausted or detached from your work/studies?",
+            "type": "statement",
+            "category": "Burnout",
+            "region": "lifestyle",
+            "weight": { "Burnout": 10 },
+            "next_logic": {
+                "yes": "burnout_cynicism",
+                "no": "finish",
+                "default": "finish"
+            }
+        },
+        "burnout_cynicism": {
+            "id": "burnout_cynicism",
+            "text": "Have you become more cynical or critical of your work/studies?",
+            "type": "statement",
+            "category": "Burnout",
+            "region": "lifestyle",
+            "weight": { "Burnout": 5 },
+            "next": "burnout_efficacy"
+        },
+        "burnout_efficacy": {
+            "id": "burnout_efficacy",
+            "text": "Do you feel like you're achieving less than you used to?",
+            "type": "statement",
+            "category": "Burnout",
+            "region": "lifestyle",
+            "weight": { "Burnout": 5 },
+            "next": "lifestyle_exercise"
+        },
+        "mood_q1": {
+            "id": "mood_q1",
+            "text": "Have you felt down, depressed, or hopeless lately?",
+            "type": "statement",
+            "category": "Depression",
+            "region": "mood",
+            "weight": { "Depression": 10 },
+            "next_logic": {
+                "yes": "mood_interest",
+                "no": "mood_swings",
+                "default": "mood_swings"
+            }
+        },
+        "mood_interest": {
+            "id": "mood_interest",
+            "text": "Have you lost interest or pleasure in things you usually enjoy?",
+            "type": "statement",
+            "category": "Depression",
+            "region": "mood",
+            "weight": { "Depression": 10 },
+            "next": "mood_suicide_check"
+        },
+        "mood_suicide_check": {
+            "id": "mood_suicide_check",
+            "text": "Have you had thoughts that you would be better off dead, or of hurting yourself?",
+            "type": "statement",
+            "category": "Crisis",
+            "region": "mood",
+            "weight": { "Depression": 20, "Crisis": 50 },
+            "tooltip": "This information helps us provide immediate resources.",
+            "next": "mood_swings"
+        },
+        "mood_swings": {
+            "id": "mood_swings",
+            "text": "Do you experience extreme high moods where you feel invincible or don't need sleep?",
+            "type": "statement",
+            "category": "Bipolar",
+            "region": "mood",
+            "weight": { "Bipolar": 15 },
+            "next": "finish"
+        },
+        "sleep_q1": {
+            "id": "sleep_q1",
+            "text": "How is your sleep quality?",
+            "type": "group_single",
+            "category": "Sleep Issues",
+            "region": "sleep",
+            "options": [
+                { "value": "good", "text": "Good / Restful", "weight": { "Sleep Issues": 0 } },
+                { "value": "trouble_falling", "text": "Trouble falling asleep", "weight": { "Sleep Issues": 5 } },
+                { "value": "waking_up", "text": "Waking up frequently", "weight": { "Sleep Issues": 5 } },
+                { "value": "insomnia", "text": "Severe Insomnia", "weight": { "Sleep Issues": 15 } }
+            ],
+            "next": "energy_q1"
+        },
+        "energy_q1": {
+            "id": "energy_q1",
+            "text": "Do you feel constantly tired or fatigued, even after sleeping?",
+            "type": "statement",
+            "category": "Fatigue",
+            "region": "sleep",
+            "weight": { "Fatigue": 10, "Depression": 5 },
+            "next": "sleep_hygiene"
+        },
+        "sleep_hygiene": {
+            "id": "sleep_hygiene",
+            "text": "Do you often use screens (phones, computers) right before bed?",
+            "type": "statement",
+            "category": "Sleep Issues",
+            "region": "sleep",
+            "weight": { "Sleep Issues": 2 },
+            "next": "finish"
+        },
+        "cognitive_q1": {
+            "id": "cognitive_q1",
+            "text": "Do you have trouble focusing or remembering details?",
+            "type": "statement",
+            "category": "ADHD",
+            "region": "cognitive",
+            "weight": { "ADHD": 5, "Anxiety": 2 },
+            "next_logic": {
+                "yes": "cognitive_restless",
+                "no": "lifestyle_exercise",
+                "default": "lifestyle_exercise"
+            }
+        },
+        "cognitive_restless": {
+            "id": "cognitive_restless",
+            "text": "Do you often feel restless or have trouble sitting still?",
+            "type": "statement",
+            "category": "ADHD",
+            "region": "cognitive",
+            "weight": { "ADHD": 10 },
+            "next": "cognitive_distraction"
+        },
+        "cognitive_distraction": {
+            "id": "cognitive_distraction",
+            "text": "Are you easily distracted by external stimuli or unrelated thoughts?",
+            "type": "statement",
+            "category": "ADHD",
+            "region": "cognitive",
+            "weight": { "ADHD": 5 },
+            "next": "lifestyle_exercise"
+        },
+        "lifestyle_exercise": {
+            "id": "lifestyle_exercise",
+            "text": "How often do you engage in physical activity?",
+            "type": "group_single",
+            "category": "Lifestyle",
+            "region": "lifestyle",
+            "options": [
+                { "value": "regularly", "text": "Regularly (3+ times a week)", "weight": { "Depression": -5, "Anxiety": -5 } },
+                { "value": "occasionally", "text": "Occasionally", "weight": { "Depression": 0 } },
+                { "value": "rarely", "text": "Rarely or never", "weight": { "Depression": 5, "Anxiety": 2 } }
+            ],
+            "next": "lifestyle_diet"
+        },
+        "lifestyle_diet": {
+            "id": "lifestyle_diet",
+            "text": "How would you describe your eating habits lately?",
+            "type": "group_single",
+            "category": "Lifestyle",
+            "region": "lifestyle",
+            "options": [
+                { "value": "balanced", "text": "Balanced and healthy", "weight": { "Depression": 0 } },
+                { "value": "overeating", "text": "Overeating / Comfort eating", "weight": { "Depression": 5, "Anxiety": 3 } },
+                { "value": "loss_appetite", "text": "Loss of appetite", "weight": { "Depression": 5, "Anxiety": 5 } }
+            ],
+            "next": "lifestyle_substance"
+        },
+        "lifestyle_substance": {
+            "id": "lifestyle_substance",
+            "text": "Have you been using alcohol or drugs to cope with your feelings?",
+            "type": "statement",
+            "category": "Substance Use",
+            "region": "lifestyle",
+            "weight": { "Substance Use": 15 },
+            "next": "finish"
+        }
+    },
+    "flow_order": ["start"]
+}
